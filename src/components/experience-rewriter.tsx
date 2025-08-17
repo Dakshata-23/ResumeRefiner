@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -33,13 +33,14 @@ export function ExperienceRewriter({ resumeText }: ExperienceRewriterProps) {
     resolver: zodResolver(formSchema),
     defaultValues: {
       jobRole: '',
-      experience: '',
+      experience: resumeText || '',
     },
-    values: {
-        jobRole: '',
-        experience: form.watch('experience') || resumeText
-    }
   });
+
+  useEffect(() => {
+    form.setValue('experience', resumeText);
+  }, [resumeText, form]);
+
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
