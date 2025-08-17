@@ -59,7 +59,7 @@ export default function ResumeRefinerClient() {
             <RewriteAssistant resumeText={resumeText} />
           </TabsContent>
           <TabsContent value="format">
-            <FormatSuggester />
+            <FormatSuggester resumeText={resumeText} onFormatComplete={setResumeText} />
           </TabsContent>
         </Tabs>
       </div>

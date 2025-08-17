@@ -8,6 +8,8 @@ import type { GenerateProfessionalSummaryInput, GenerateProfessionalSummaryOutpu
 import { generateProfessionalSummary } from '@/ai/flows/summary-generator';
 import type { RewriteExperienceInput, RewriteExperienceOutput } from '@/ai/flows/experience-rewriter';
 import { rewriteExperience } from '@/ai/flows/experience-rewriter';
+import type { FormatResumeInput, FormatResumeOutput } from '@/ai/flows/format-rewriter';
+import { formatResume } from '@/ai/flows/format-rewriter';
 
 export const identifyFlawsAction = async (input: IdentifyResumeFlawsInput): Promise<IdentifyResumeFlawsOutput> => {
     return await identifyResumeFlaws(input);
@@ -23,4 +25,8 @@ export const generateSummaryAction = async (input: GenerateProfessionalSummaryIn
 
 export const rewriteExperienceAction = async (input: RewriteExperienceInput): Promise<RewriteExperienceOutput> => {
     return await rewriteExperience(input);
+};
+
+export const formatResumeAction = async (input: FormatResumeInput): Promise<FormatResumeOutput> => {
+    return await formatResume(input);
 };
