@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  webpack: (config, { isServer }) => {
+    // Exclude pdfjs-dist from server-side bundle
+    if (isServer) {
+        config.externals.push('pdfjs-dist');
+    }
+    return config;
+  },
 };
 
 export default nextConfig;

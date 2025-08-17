@@ -10,6 +10,7 @@ import { ExperienceRewriter } from './experience-rewriter';
 import { FlawIdentifier } from './flaw-identifier';
 import { RewriteAssistant } from './rewrite-assistant';
 import { FormatSuggester } from './format-suggester';
+import { PdfUploader } from './pdf-uploader';
 
 export default function ResumeRefinerClient() {
   const [resumeText, setResumeText] = useState('');
@@ -19,17 +20,22 @@ export default function ResumeRefinerClient() {
       <div className="space-y-8 lg:sticky lg:top-24">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ClipboardPaste className="h-5 w-5 text-primary" />
-              Your Resume
-            </CardTitle>
-            <CardDescription>Paste your full resume text below. Our AI tools will analyze it and provide suggestions.</CardDescription>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ClipboardPaste className="h-5 w-5 text-primary" />
+                <CardTitle>Your Resume</CardTitle>
+              </div>
+              <PdfUploader onTextExtracted={setResumeText} />
+            </div>
+            <CardDescription>
+              Paste your full resume text below or upload a PDF. Our AI tools will analyze it and provide suggestions.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <Textarea
               value={resumeText}
               onChange={(e) => setResumeText(e.target.value)}
-              placeholder="Paste your resume here..."
+              placeholder="Paste your resume here or click 'Upload PDF' above..."
               className="min-h-[500px] text-sm font-mono bg-white dark:bg-card"
               aria-label="Resume Text Input"
             />
